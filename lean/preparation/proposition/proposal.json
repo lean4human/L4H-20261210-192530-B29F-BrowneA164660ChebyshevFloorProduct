@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $m\\ge 0$, let $T_m(X)$ be the Chebyshev polynomial of the first kind over $\\mathbb Q$, determined by $T_0=1$, $T_1=X$ and $T_{m+2}=2XT_{m+1}-T_m$. Define\n\n$$S_m=\\sum_{j=1}^{m+1}\\frac{[X^{j-1}]T_m(X)}{j},\\qquad a(m)=\\operatorname{num}(S_m).$$",
+      "id": "row-sum",
+      "lean_fragment": "noncomputable def rowSum (m : ℕ) : ℚ :=\n  ∑ j ∈ Finset.Icc 1 (m + 1),\n    (Polynomial.Chebyshev.T ℚ (m : ℤ)).coeff (j - 1) / (j : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[X^{j-1}]T_m(X)$ is the coefficient of $X^{j-1}$ in $T_m$, and $\\operatorname{num}$ is the signed numerator in lowest terms with positive denominator. Thus $S_m=\\int_0^1 T_m(x)\\,dx$, and $a(m)$ is the term of OEIS A164660 at index $m$, starting at index 0. For each positive integer $n$, define the integer product",
+      "id": "signed-numerator",
+      "lean_fragment": "noncomputable def a (m : ℕ) : ℤ :=\n  (rowSum m).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P(n)=\\prod_{k=1}^{n}\\left(1-2\\left(\\left\\lfloor\\frac{k^n}{n}\\right\\rfloor-\\left\\lfloor\\frac{k^n-1}{n}\\right\\rfloor\\right)\\right).$$\n\nEach floor is applied to a rational quotient, with the subtraction in $k^n-1$ performed before division. Let $\\operatorname{rad}(n)$ be the product of the distinct primes dividing $n$, with $\\operatorname{rad}(1)=1$. The exponent $n/\\operatorname{rad}(n)$ is a natural number and gives OEIS A003557 at $n$.",
+      "id": "literal-floor-product",
+      "lean_fragment": "noncomputable def floorProduct (n : ℕ) : ℤ :=\n  ∏ k ∈ Finset.Icc 1 n,\n    (1 - 2 * (⌊(k : ℚ) ^ n / (n : ℚ)⌋ -\n      ⌊((k : ℚ) ^ n - 1) / (n : ℚ)⌋) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each floor is applied to a rational quotient, with the subtraction in $k^n-1$ performed before division. Let $\\operatorname{rad}(n)$ be the product of the distinct primes dividing $n$, with $\\operatorname{rad}(1)=1$. The exponent $n/\\operatorname{rad}(n)$ is a natural number and gives OEIS A003557 at $n$.",
+      "id": "radical-exponent",
+      "lean_fragment": "      floorProduct n = (-1 : ℤ) ^ (n / UniqueFactorizationMonoid.radical n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove both equalities for every $n\\ge 1$.\n\n$$a(n+1)=P(n),\\qquad P(n)=(-1)^{n/\\operatorname{rad}(n)}.$$",
+      "id": "complete-conjecture",
+      "lean_fragment": "def claim : Prop :=\n  ∀ n : ℕ, 0 < n →\n    a (n + 1) = floorProduct n ∧\n      floorProduct n = (-1 : ℤ) ^ (n / UniqueFactorizationMonoid.radical n)\n\ndef wishpool_target_prop : Prop := claim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2983563578ca820ea2f5af2300d939c5fc27017",
+  "reading": {
+    "en": {
+      "contribution": "The target states both original identities at every positive integer n. The prior fixed Trureturing result covers the entire conjunction through the same literal definitions.",
+      "credit": "Anthony Browne proposed the final FORMULA of OEIS A164660 on May 29 2016. Wolfdieter Lang introduced the sequence in 2009. The pinned Trureturing declaration supplies the later complete proof.",
+      "motivation": "The conjecture connects the signed numerator of a rational Chebyshev integral with a product of integer floor differences and a parity determined by the radical quotient.",
+      "statement": "For $m\\ge 0$, let $T_m(X)$ be the Chebyshev polynomial of the first kind over $\\mathbb Q$, determined by $T_0=1$, $T_1=X$ and $T_{m+2}=2XT_{m+1}-T_m$. Define\n\n$$S_m=\\sum_{j=1}^{m+1}\\frac{[X^{j-1}]T_m(X)}{j},\\qquad a(m)=\\operatorname{num}(S_m).$$\n\nHere $[X^{j-1}]T_m(X)$ is the coefficient of $X^{j-1}$ in $T_m$, and $\\operatorname{num}$ is the signed numerator in lowest terms with positive denominator. Thus $S_m=\\int_0^1 T_m(x)\\,dx$, and $a(m)$ is the term of OEIS A164660 at index $m$, starting at index 0. For each positive integer $n$, define the integer product\n\n$$P(n)=\\prod_{k=1}^{n}\\left(1-2\\left(\\left\\lfloor\\frac{k^n}{n}\\right\\rfloor-\\left\\lfloor\\frac{k^n-1}{n}\\right\\rfloor\\right)\\right).$$\n\nEach floor is applied to a rational quotient, with the subtraction in $k^n-1$ performed before division. Let $\\operatorname{rad}(n)$ be the product of the distinct primes dividing $n$, with $\\operatorname{rad}(1)=1$. The exponent $n/\\operatorname{rad}(n)$ is a natural number and gives OEIS A003557 at $n$.\n\nProve both equalities for every $n\\ge 1$.\n\n$$a(n+1)=P(n),\\qquad P(n)=(-1)^{n/\\operatorname{rad}(n)}.$$",
+      "title": "Browne’s A164660 conjecture on Chebyshev row numerators and a floor product"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对所有正整数证明原猜想的两个等式，固定上游 result 的定义和命题与其逐项相同，覆盖完整猜想。",
+      "credit": "Anthony Browne 于 2016 年 5 月 29 日在 OEIS A164660 的 FORMULA 末条提出猜想。Wolfdieter Lang 于 2009 年引入该数列，Trureturing 的固定声明提供后续完整解答。",
+      "motivation": "猜想将第一类切比雪夫多项式积分的既约带符号分子与整数取整乘积联系起来，并由正整数的根基商奇偶性给出共同符号。",
+      "statement": "对每个非负整数 $m$，令 $T_m(X)$ 为 $\\mathbb Q$ 上的第一类切比雪夫多项式，即 $T_0=1$、$T_1=X$，且 $T_{m+2}=2XT_{m+1}-T_m$。定义\n\n$$S_m=\\sum_{j=1}^{m+1}\\frac{[X^{j-1}]T_m(X)}{j},\\qquad a(m)=\\operatorname{num}(S_m).$$\n\n其中 $[X^{j-1}]T_m(X)$ 表示 $T_m$ 中 $X^{j-1}$ 的系数，$\\operatorname{num}$ 表示分母取正时的既约带符号分子。因此 $S_m=\\int_0^1 T_m(x)\\,dx$，$a(m)$ 是 OEIS A164660 在索引 $m$ 处的项，索引从 0 开始。对每个正整数 $n$，定义整数乘积\n\n$$P(n)=\\prod_{k=1}^{n}\\left(1-2\\left(\\left\\lfloor\\frac{k^n}{n}\\right\\rfloor-\\left\\lfloor\\frac{k^n-1}{n}\\right\\rfloor\\right)\\right).$$\n\n两个向下取整均作用于有理商，$k^n-1$ 在除法前计算。令 $\\operatorname{rad}(n)$ 为 $n$ 的各不同素因子的乘积，且 $\\operatorname{rad}(1)=1$。指数 $n/\\operatorname{rad}(n)$ 取自然数整除的值，即 OEIS A003557 的第 $n$ 项。\n\n证明对每个 $n\\ge 1$ 以下两式均成立。\n\n$$a(n+1)=P(n),\\qquad P(n)=(-1)^{n/\\operatorname{rad}(n)}.$$",
+      "title": "Browne 关于切比雪夫积分行和既约分子与取整乘积的 A164660 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192530-B29F-BrowneA164660ChebyshevFloorProduct",
+  "review_scope": {
+    "boundary_cases": "The row definition includes m=0, the universal identity includes n=1, and the natural radical of one equals one. The product and row sums contain both endpoints.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts the conjunction of a(n+1)=floorProduct(n) and floorProduct(n)=(-1)^(n/radical(n)) for every positive n.",
+      "correspondence": "Five exact excerpts and Lean fragments cover the row, numerator, product, radical quotient and whole conjunction. Both decoded language statements preserve the definitions, indices, positivity and both equalities.",
+      "definitions": "The rational row sum integrates the first-kind Chebyshev polynomial coefficient by coefficient, Rat.num returns its normalized signed numerator, the floor product is literal, and the exponent is n divided by its radical.",
+      "hypotheses": "m is natural, n is positive natural, j ranges from one to m+1 and k ranges from one to n. All rational divisors appearing in these ranges are positive.",
+      "reviewer": "site-review-kRd0FqxjxBqYPEDTop-OV_D8nOfetQd2jp6cOC_8Ekg",
+      "scope": "The final FORMULA line is the entire Browne conjecture. A164660 line 14 separately states a rational closed-form conjecture, with related public problem B425. Its full target is absent from the supplied corpus.",
+      "source_statement": "OEIS A164660 revision 19, dated Oct 02 2023, FORMULA third entry, signed Anthony Browne May 29 2016, states the two equalities for every n>0."
+    },
+    "dependencies": "A164660 revision 19 lines 10, 13, 15, 17–20 supply the original definition and conjecture. The fixed dossier and Blueprint document A003557 and integrated coefficients. Standalone A003557/A164658/A164659 captures are absent. Mathlib and pinned Trureturing result supply the formal definitions and prior solution.",
+    "domains": "All polynomial coefficients and divisions inside the floors are rational. Floors, reduced numerator and product factors are integers. Indices and the radical quotient are natural numbers.",
+    "nonvacuity": "All functions are explicitly defined at every allowed natural index. The positivity hypothesis holds at one and at every larger natural number, with no additional hypotheses.",
+    "preparer": "site-publication-d2983563578ca820ea2f5af2300d939c5fc27017",
+    "reviewer": "site-review-kRd0FqxjxBqYPEDTop-OV_D8nOfetQd2jp6cOC_8Ekg",
+    "source_sha256": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c",
+    "target_digest": "7adf68a62041efbaee3f280ffaf60df002faae873e0edaed0270562f4cd2db5e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Browne"
+    ],
+    "locator": "OEIS A164660, revision 19 (2 October 2023), third and final FORMULA entry, signed Anthony Browne on 29 May 2016.",
+    "path": "README.md",
+    "prior_credit": "Anthony Browne posed the two equalities in Wolfdieter Lang’s OEIS sequence A164660. The pinned TrureTuring theorem D5.S3.ArithSums.BrowneA164660ChebyshevFloorProduct.result proves both equalities for every positive integer, including 1.",
+    "revision": "d2983563578ca820ea2f5af2300d939c5fc27017",
+    "sha256": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c"
+  },
+  "source_digest": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c",
+  "sources": {
+    "README.md": {
+      "sha256": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Polynomial.Chebyshev\nimport Mathlib.RingTheory.Radical.NatInt\nimport Mathlib.Data.Rat.Floor\nimport Mathlib.Tactic.IntervalCases\n\nopen scoped BigOperators\n\n/-- Sum of the rational triangle row, equivalently the integral from 0 to 1. -/\nnoncomputable def rowSum (m : ℕ) : ℚ :=\n  ∑ j ∈ Finset.Icc 1 (m + 1),\n    (Polynomial.Chebyshev.T ℚ (m : ℤ)).coeff (j - 1) / (j : ℚ)\n\n/-- A164660(m): reduced signed numerator, with positive denominator. -/\nnoncomputable def a (m : ℕ) : ℤ :=\n  (rowSum m).num\n\n/-- The literal floor product; subtraction takes place in ℚ before flooring. -/\nnoncomputable def floorProduct (n : ℕ) : ℤ :=\n  ∏ k ∈ Finset.Icc 1 n,\n    (1 - 2 * (⌊(k : ℚ) ^ n / (n : ℚ)⌋ -\n      ⌊((k : ℚ) ^ n - 1) / (n : ℚ)⌋) : ℤ)\n\n/-- Browne's entire final FORMULA, including n = 1 and both equalities. -/\ndef claim : Prop :=\n  ∀ n : ℕ, 0 < n →\n    a (n + 1) = floorProduct n ∧\n      floorProduct n = (-1 : ℤ) ^ (n / UniqueFactorizationMonoid.radical n)\n\ndef wishpool_target_prop : Prop := claim\n",
+    "state": "preparing",
+    "target_digest": "7adf68a62041efbaee3f280ffaf60df002faae873e0edaed0270562f4cd2db5e"
+  },
+  "target_id": "proposition"
+}

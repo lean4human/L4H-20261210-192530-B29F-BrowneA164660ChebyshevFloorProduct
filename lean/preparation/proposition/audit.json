@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the sum has just j=1, the coefficient of T₀=1. Thus the definition includes the original offset zero.",
+      "clause": "row-sum",
+      "conclusion": "rowSum is the sum of the rational coefficients of the primitive with zero constant term, which equals its value at one and the integral on the unit interval.",
+      "definitions": "Polynomial.Chebyshev.T over the rationals is the first-kind Chebyshev polynomial in the source. The coefficient at j−1 divided by j is the corresponding integrated coefficient.",
+      "dependencies": "OEIS A164660 revision 19 lines 10 and 13 identify the integral and coefficient triangle. Mathlib.Chebyshev.T supplies the polynomial.",
+      "hypotheses": "The natural type of m encodes m≥0. The summation starts at one, ensuring that the rational divisor j is positive throughout.",
+      "nonvacuity": "Every natural m gives a finite nonempty interval, and rational polynomial coefficients are determined by Mathlib’s Chebyshev definition.",
+      "quantifiers": "The polynomial degree/index m ranges over all natural numbers, and the coefficient sum ranges inclusively over j=1 through m+1.",
+      "scope_and_credit": "The integration and sequence definitions are those of Wolfdieter Lang’s A164660, introduced in 2009. Browne’s 2016 conjecture uses this sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the row sum is one and its numerator is one. Negative and zero rational numbers also have signed numerators.",
+      "clause": "signed-numerator",
+      "conclusion": "The integer returned by a is the reduced numerator of the entire rational row sum, as required by the source’s numerator(Sum...) definition.",
+      "definitions": "Rat.num is the signed integer numerator of the normalized rational row sum, whose denominator has positive value.",
+      "dependencies": "OEIS A164660 lines 10, 13, 17–18 and 20 fix the sequence and index. Rat.num implements normalization.",
+      "hypotheses": "The rational sum is defined for every m. Reduced form and a positive denominator follow from the rational representation.",
+      "nonvacuity": "The sequence is an explicit function of m and has a value for each natural input, with no existential side condition.",
+      "quantifiers": "The function a is defined for each natural m, including zero, and is evaluated at n+1 in the asserted equality.",
+      "scope_and_credit": "Lang is credited for the sequence definition. The conjectural identity of the resulting numerator with the product is due to Anthony Browne.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the single factor uses floors of one and zero, so the product is well-defined at the smallest allowed n.",
+      "clause": "literal-floor-product",
+      "conclusion": "The product matches Browne’s literal factor 1−2(floor(k^n/n)−floor((k^n−1)/n)), with the original exponent and both endpoints.",
+      "definitions": "The two floor arguments use rational exponentiation and rational division. The second numerator subtracts one before dividing, and the product has integer factors.",
+      "dependencies": "The original expression appears verbatim in A164660 revision 19 line 15. Mathlib’s rational floor and Finset.Icc implement its operators.",
+      "hypotheses": "The final claim restricts n to positive naturals, so the common rational divisor n is nonzero and the finite product interval is nonempty.",
+      "nonvacuity": "Every positive n supplies finitely many exact rational floor arguments and their integer product, with no extra restriction on n.",
+      "quantifiers": "For positive natural n the product ranges through every k from one up to n inclusively, using the same n as exponent and divisor.",
+      "scope_and_credit": "This is the floor expression in Anthony Browne’s signed final FORMULA, May 29 2016, retained without generalizing the exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the radical is one by the empty prime product convention. The quotient and the power both have their ordinary values.",
+      "clause": "radical-exponent",
+      "conclusion": "The rightmost term is an integer power of minus one with exponent equal to the natural quotient by the radical.",
+      "definitions": "UniqueFactorizationMonoid.radical on naturals is the product of distinct prime factors. Natural division n/radical(n) is the A003557 quotient.",
+      "dependencies": "The A164660 final entry explicitly refers to A003557. The fixed Blueprint definition 1.4 and dossier give its radical quotient meaning. A separate A003557 text capture is absent.",
+      "hypotheses": "For positive n its radical is positive and divides n, so the natural quotient is an integer and agrees with the stated quotient.",
+      "nonvacuity": "The quotient is determined for every allowed n, including prime, squarefree, and nonsquarefree inputs, with no extra divisibility assumption.",
+      "quantifiers": "The radical and quotient used as the exponent are evaluated at every positive natural n occurring in the complete claim.",
+      "scope_and_credit": "The exponent is retained from Browne’s original signed conjecture, while its explicit radical notation is the documented expansion of A003557.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive range includes one and excludes zero, exactly as the original line. There is no restriction to primes or squarefree n.",
+      "clause": "complete-conjecture",
+      "conclusion": "The conjunction asserts both a(n+1)=floorProduct(n) and floorProduct(n)=(-1)^(n/radical(n)). wishpool_target_prop is an alias of that entire claim.",
+      "definitions": "The preceding rowSum, a, and floorProduct definitions supply the sequence and literal product. The radical quotient is the original integer exponent.",
+      "dependencies": "OEIS A164660 revision 19 line 15 contains the complete conjecture. The pinned Trureturing result at lines 286–291 has the same claim type and definitions.",
+      "hypotheses": "Positivity of n is the sole hypothesis of the universal proposition. This exactly matches the original signed line and includes every positive integer.",
+      "nonvacuity": "For instance n=1 satisfies the quantified hypothesis, and all definitions are explicit for every positive n. No hidden premise narrows the domain.",
+      "quantifiers": "The proposition universally quantifies n over the naturals and assumes 0<n, equivalent to the source’s n>0 or n≥1.",
+      "scope_and_credit": "Anthony Browne proposed both equalities on May 29 2016. Lang introduced A164660. The pinned Trureturing theorem is a later complete solution of this same assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36e99b6538dff3190b3e4e2e24a859a61503534ef3ea5fe4a70ade7dab0174ca",
+  "repository": "lean4human/L4H-20261210-192530-B29F-BrowneA164660ChebyshevFloorProduct",
+  "reviewer_operation": "site-review-kRd0FqxjxBqYPEDTop-OV_D8nOfetQd2jp6cOC_8Ekg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete signed line of OEIS A164660 revision 19 is the chained identity at all positive n, including both equalities. The frozen README gives the integrated coefficient row, normalized signed numerator, literal floor product and natural radical quotient. Target.lean defines each and quantifies over all positive naturals in a conjunction. The two language strings and every recorded KaTeX formula preserve this content. The distinct rational closed-form conjecture in the preceding FORMULA entry is separately recorded in the catalog as related B425 by title. The archived B425 target itself and independent dependency captures are unavailable. The fixed dossier and Blueprint confirm the dependency interpretations and identify a prior complete proof of the exact claim.",
+  "source_digest": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c",
+  "target_id": "proposition"
+}
