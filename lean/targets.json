@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192530-B29F-BrowneA164660ChebyshevFloorProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $m\\ge 0$, let $T_m(X)$ be the Chebyshev polynomial of the first kind over $\\mathbb Q$, determined by $T_0=1$, $T_1=X$ and $T_{m+2}=2XT_{m+1}-T_m$. Define\n\n$$S_m=\\sum_{j=1}^{m+1}\\frac{[X^{j-1}]T_m(X)}{j},\\qquad a(m)=\\operatorname{num}(S_m).$$\n\nHere $[X^{j-1}]T_m(X)$ is the coefficient of $X^{j-1}$ in $T_m$, and $\\operatorname{num}$ is the signed numerator in lowest terms with positive denominator. Thus $S_m=\\int_0^1 T_m(x)\\,dx$, and $a(m)$ is the term of OEIS A164660 at index $m$, starting at index 0. For each positive integer $n$, define the integer product\n\n$$P(n)=\\prod_{k=1}^{n}\\left(1-2\\left(\\left\\lfloor\\frac{k^n}{n}\\right\\rfloor-\\left\\lfloor\\frac{k^n-1}{n}\\right\\rfloor\\right)\\right).$$\n\nEach floor is applied to a rational quotient, with the subtraction in $k^n-1$ performed before division. Let $\\operatorname{rad}(n)$ be the product of the distinct primes dividing $n$, with $\\operatorname{rad}(1)=1$. The exponent $n/\\operatorname{rad}(n)$ is a natural number and gives OEIS A003557 at $n$.\n\nProve both equalities for every $n\\ge 1$.\n\n$$a(n+1)=P(n),\\qquad P(n)=(-1)^{n/\\operatorname{rad}(n)}.$$",
+          "title": "Browne’s A164660 conjecture on Chebyshev row numerators and a floor product",
+          "value": "The identities link the reduced numerator of a Chebyshev integral to the sign of a floor product. Counting the multiples of the radical explains why the same sign is determined by the parity of $n/\\operatorname{rad}(n)$."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，令 $T_m(X)$ 为 $\\mathbb Q$ 上的第一类切比雪夫多项式，即 $T_0=1$、$T_1=X$，且 $T_{m+2}=2XT_{m+1}-T_m$。定义\n\n$$S_m=\\sum_{j=1}^{m+1}\\frac{[X^{j-1}]T_m(X)}{j},\\qquad a(m)=\\operatorname{num}(S_m).$$\n\n其中 $[X^{j-1}]T_m(X)$ 表示 $T_m$ 中 $X^{j-1}$ 的系数，$\\operatorname{num}$ 表示分母取正时的既约带符号分子。因此 $S_m=\\int_0^1 T_m(x)\\,dx$，$a(m)$ 是 OEIS A164660 在索引 $m$ 处的项，索引从 0 开始。对每个正整数 $n$，定义整数乘积\n\n$$P(n)=\\prod_{k=1}^{n}\\left(1-2\\left(\\left\\lfloor\\frac{k^n}{n}\\right\\rfloor-\\left\\lfloor\\frac{k^n-1}{n}\\right\\rfloor\\right)\\right).$$\n\n两个向下取整均作用于有理商，$k^n-1$ 在除法前计算。令 $\\operatorname{rad}(n)$ 为 $n$ 的各不同素因子的乘积，且 $\\operatorname{rad}(1)=1$。指数 $n/\\operatorname{rad}(n)$ 取自然数整除的值，即 OEIS A003557 的第 $n$ 项。\n\n证明对每个 $n\\ge 1$ 以下两式均成立。\n\n$$a(n+1)=P(n),\\qquad P(n)=(-1)^{n/\\operatorname{rad}(n)}.$$",
+          "title": "Browne 关于切比雪夫积分行和既约分子与取整乘积的 A164660 猜想",
+          "value": "这两个等式将切比雪夫积分的既约分子与取整乘积的符号联系起来。对根基的倍数计数，说明这个符号为何由 $n/\\operatorname{rad}(n)$ 的奇偶性决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony Browne"
+        ],
+        "locator": "OEIS A164660, revision 19 (2 October 2023), third and final FORMULA entry, signed Anthony Browne on 29 May 2016.",
+        "path": "README.md",
+        "prior_credit": "Anthony Browne posed the two equalities in Wolfdieter Lang’s OEIS sequence A164660. The pinned TrureTuring theorem D5.S3.ArithSums.BrowneA164660ChebyshevFloorProduct.result proves both equalities for every positive integer, including 1.",
+        "revision": "d2983563578ca820ea2f5af2300d939c5fc27017",
+        "sha256": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c"
+      },
+      "state": "preparing",
+      "target_digest": "7adf68a62041efbaee3f280ffaf60df002faae873e0edaed0270562f4cd2db5e"
+    }
+  }
 }
