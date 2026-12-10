@@ -24,6 +24,30 @@
           "value": "这两个等式将切比雪夫积分的既约分子与取整乘积的符号联系起来。对根基的倍数计数，说明这个符号为何由 $n/\\operatorname{rad}(n)$ 的奇偶性决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The row definition includes m=0, the universal identity includes n=1, and the natural radical of one equals one. The product and row sums contain both endpoints.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts the conjunction of a(n+1)=floorProduct(n) and floorProduct(n)=(-1)^(n/radical(n)) for every positive n.",
+          "correspondence": "Five exact excerpts and Lean fragments cover the row, numerator, product, radical quotient and whole conjunction. Both decoded language statements preserve the definitions, indices, positivity and both equalities.",
+          "definitions": "The rational row sum integrates the first-kind Chebyshev polynomial coefficient by coefficient, Rat.num returns its normalized signed numerator, the floor product is literal, and the exponent is n divided by its radical.",
+          "hypotheses": "m is natural, n is positive natural, j ranges from one to m+1 and k ranges from one to n. All rational divisors appearing in these ranges are positive.",
+          "reviewer": "site-review-kRd0FqxjxBqYPEDTop-OV_D8nOfetQd2jp6cOC_8Ekg",
+          "scope": "The final FORMULA line is the entire Browne conjecture. A164660 line 14 separately states a rational closed-form conjecture, with related public problem B425. Its full target is absent from the supplied corpus.",
+          "source_statement": "OEIS A164660 revision 19, dated Oct 02 2023, FORMULA third entry, signed Anthony Browne May 29 2016, states the two equalities for every n>0."
+        },
+        "dependencies": "A164660 revision 19 lines 10, 13, 15, 17–20 supply the original definition and conjecture. The fixed dossier and Blueprint document A003557 and integrated coefficients. Standalone A003557/A164658/A164659 captures are absent. Mathlib and pinned Trureturing result supply the formal definitions and prior solution.",
+        "domains": "All polynomial coefficients and divisions inside the floors are rational. Floors, reduced numerator and product factors are integers. Indices and the radical quotient are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c4439dd898fbab980b6e61fb6e58dbcfbcce8d844c983044585869f94a45ec1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36e99b6538dff3190b3e4e2e24a859a61503534ef3ea5fe4a70ade7dab0174ca"
+        },
+        "nonvacuity": "All functions are explicitly defined at every allowed natural index. The positivity hypothesis holds at one and at every larger natural number, with no additional hypotheses.",
+        "preparer": "site-publication-d2983563578ca820ea2f5af2300d939c5fc27017",
+        "reviewer": "site-review-kRd0FqxjxBqYPEDTop-OV_D8nOfetQd2jp6cOC_8Ekg",
+        "source_sha256": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c",
+        "target_digest": "7adf68a62041efbaee3f280ffaf60df002faae873e0edaed0270562f4cd2db5e"
+      },
       "source": {
         "authors": [
           "Anthony Browne"
@@ -34,7 +58,7 @@
         "revision": "d2983563578ca820ea2f5af2300d939c5fc27017",
         "sha256": "d0c54d9e5687480d94a60fc91c7625043fb788b26bb52061b68f2d6fe42a6e3c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7adf68a62041efbaee3f280ffaf60df002faae873e0edaed0270562f4cd2db5e"
     }
   }
